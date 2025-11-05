@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Gestión de Cursos')"></head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Listado de Cursos</h3>
+        <div>
+            <a class="btn btn-danger me-2" th:href="@{/cursos/export/pdf}">PDF</a>
+            <a class="btn btn-success" th:href="@{/cursos/export/xls}">XLS</a>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <a class="btn btn-primary" th:href="@{/cursos/nuevo}">Nuevo Curso</a>
+    </div>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-success">
+        <tr>
+            <th>CODIGO</th>
+            <th>NOMBRES</th>
+            <th>CREDITOS</th>
+            <th>ACCIONES</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${lista}">
+            <td th:text="${c.id}">1</td>
+            <td th:text="${c.nombre}">Programmer</td>
+            <td th:text="${c.creditos}">5</td>
+            <td>
+                <a class="btn btn-sm btn-primary" th:href="@{'/cursos/editar/' + ${c.id}}">editar</a>
+                <a class="btn btn-sm btn-danger" th:href="@{'/cursos/eliminar/' + ${c.id}}">eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+</main>
+
+<div th:replace="fragments/header :: scripts"></div>
+</body>
+</html>

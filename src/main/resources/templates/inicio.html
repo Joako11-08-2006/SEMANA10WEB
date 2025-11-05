@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head('Spring Boot')"></head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<main class="container py-4">
+    <h2>Página de Inicio</h2>
+    <p>¡Bienvenido a la página de inicio!</p>
+    <p>
+        Ir a <a th:href="@{/cursos}">Gestión de Cursos</a>
+    </p>
+</main>
+
+<div th:replace="fragments/header :: scripts"></div>
+</body>
+</html>
